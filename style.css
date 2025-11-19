@@ -1,0 +1,89 @@
+body {
+    --bg: linear-gradient(135deg, #74ebd5, #9face6);
+    --text: white;
+    --card: white;
+    --back: #4b4bff;
+
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial;
+    text-align: center;
+    padding: 20px;
+}
+
+body.dark {
+    --bg: #1e1e1e;
+    --text: #e8e8e8;
+    --card: #333;
+    --back: #555;
+}
+
+.controls button, select {
+    padding: 10px 14px;
+    margin: 5px;
+    border: none;
+    border-radius: 10px;
+    background: #4b4bff;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.game-container {
+    margin: 25px auto;
+    display: grid;
+    gap: 10px;
+    max-width: 90vw;
+}
+
+.card {
+    position: relative;
+    width: 70px;
+    height: 70px;
+    transform-style: preserve-3d;
+    transition: 0.5s;
+    cursor: pointer;
+}
+
+.card.flip {
+    transform: rotateY(180deg);
+}
+
+.front, .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.front {
+    background: var(--card);
+    transform: rotateY(180deg);
+}
+
+.back {
+    background: var(--back);
+}
+
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(5px);
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 12px;
+    width: 250px;
+}

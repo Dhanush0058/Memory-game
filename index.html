@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Memory Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🧠 Emoji Memory Card Game</h1>
+
+        <div class="controls">
+            <button onclick="startGame()">🔄 Restart</button>
+
+            <select id="levelSelect" onchange="changeLevel()">
+                <option value="4">4×4 (Easy)</option>
+                <option value="6">6×6 (Medium)</option>
+                <option value="8">8×8 (Hard)</option>
+            </select>
+
+            <button onclick="toggleTheme()">🌙 Theme</button>
+        </div>
+
+        <div class="stats">
+            <p>Moves: <span id="moveCount">0</span></p>
+            <p>Time: <span id="timer">0</span>s</p>
+        </div>
+    </header>
+
+    <div id="gameBoard" class="game-container"></div>
+
+    <div id="winPopup" class="popup">
+        <div class="popup-content">
+            <h2>🎉 You Win!</h2>
+            <p>Moves: <span id="finalMoves"></span></p>
+            <p>Time: <span id="finalTime"></span>s</p>
+            <button onclick="closePopup()">Play Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
